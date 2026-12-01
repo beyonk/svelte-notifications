@@ -221,6 +221,17 @@ function someFunction () {
 </svg>
 ```
 
+## GitHub Packages access
+
+Private `@beyonk/*` packages are hosted on GitHub Packages. To install this repo's dependencies, authenticate once per machine with the GitHub CLI:
+
+```sh
+gh auth refresh -h github.com -s read:packages
+npm config set //npm.pkg.github.com/:_authToken "$(gh auth token)"
+```
+
+This saves the token in your user `~/.npmrc`, which pnpm also reads. Never add it to this repo's `.npmrc`. If `gh` says you aren't logged in, run `gh auth login` first. If installs later fail with a 401, run the second command again.
+
 ## Credits
 
 * Original code by [Antony Jones](https://github.com/antony)
