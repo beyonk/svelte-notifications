@@ -1,6 +1,14 @@
 {
   "name": "@beyonk/svelte-notifications",
   "version": "4.3.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/beyonk/svelte-notifications.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
+  },
   "scripts": {
     "dev": "vite dev --port 2000",
     "build": "vite build",
@@ -41,7 +49,6 @@
     "**/*.css"
   ],
   "packageManager": "pnpm@11.10.0",
-  "repository": "https://github.com/beyonk/svelte-notifications.git",
   "devEngines": {
     "runtime": {
       "name": "node",
