@@ -1,20 +1,20 @@
 <script>
-	import { NotificationDisplay, notifier } from '$lib'
+  import { NotificationDisplay, notifier } from '$lib'
 
-	import Icon from '$lib/Icon.svelte'
+  import Icon from '$lib/Icon.svelte'
 
-	const types = [ 'success', 'danger', 'warning', 'info', 'default' ]
+  const types = [ 'success', 'danger', 'warning', 'info', 'default' ]
 
-	let timeout = 3000
-	let type = 'success'
-	let text = 'This is the message which will display'
-	let persist = false
-	let showProgress = true
-	let showIcon = false
+  let timeout = 3000
+  let type = 'success'
+  let text = 'This is the message which will display'
+  let persist = false
+  let showProgress = true
+  let showIcon = false
 
-	function demo () {
-	  notifier[type === 'default' ? 'send' : type](text, { timeout, persist, showProgress, icon: showIcon ? Icon : null })
-	}
+  function demo () {
+    notifier[type === 'default' ? 'send' : type](text, { timeout, persist, showProgress, icon: showIcon ? Icon : null })
+  }
 </script>
 
 <NotificationDisplay />
@@ -46,14 +46,14 @@
     </label>
   </div>
 
-	<div>
+  <div>
     <input type="checkbox" class="form" bind:checked={showProgress} id="showProgress" />
     <label for="showProgress" class="form">
       Show Progress
     </label>
   </div>
 
-	<div>
+  <div>
     <input type="checkbox" class="form" bind:checked={showIcon} id="showIcon" />
     <label for="showIcon" class="form">
       Show Icon

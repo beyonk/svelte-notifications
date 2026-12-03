@@ -8,16 +8,15 @@
     "package": "svelte-kit sync && svelte-package",
     "prepublishOnly": "pnpm package",
     "check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
-    "lint": "eslint --ignore-path .gitignore ."
+    "lint": "eslint ."
   },
   "devDependencies": {
-    "@beyonk/eslint-config": "^5.0.2",
+    "@beyonk/eslint-config": "^10.1.1",
     "@sveltejs/adapter-auto": "^7.0.1",
     "@sveltejs/kit": "^2.69.2",
     "@sveltejs/package": "^2.5.8",
     "@sveltejs/vite-plugin-svelte": "^7.2.0",
-    "eslint": "^7.22.0",
-    "eslint-plugin-svelte3": "^3.2.0",
+    "eslint": "^9.39.5",
     "svelte": "^5.56.4",
     "svelte-check": "^4.7.2",
     "typescript": "^6.0.3",
