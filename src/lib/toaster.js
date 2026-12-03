@@ -1,4 +1,3 @@
-
 import { notification } from './store.js'
 import { tick } from 'svelte'
 

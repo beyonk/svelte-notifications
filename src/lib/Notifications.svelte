@@ -1,3 +1,82 @@
+<script>
+  import { toaster } from './toaster.js'
+
+  export let themes = {
+    danger: '#bb2124',
+    success: '#22bb33',
+    warning: '#f0ad4e',
+    info: '#5bc0de',
+    default: '#aaaaaa'
+  }
+
+  export let timeout = 3000
+  export let sessionKey = 'byk-toasts'
+
+  let toasts = []
+
+  function animateOut (node, { delay = 0, duration = 1000 }) {
+    return {
+      delay,
+      duration,
+      css: t => `opacity: ${(t - 0.7) * 1}; transform-origin: top right;`
+    }
+  }
+
+  function createToast ({ detail }) {
+    const { message, type, options = {} } = detail
+    const background = themes[type] || themes.default
+    const persist = options.persist
+    const computedTimeout = options.persist ? 0 : (options.timeout || timeout)
+    const id = Math.random().toString(36).replace(/[^a-z]+/g, '')
+    const showProgress = options.showProgress ?? true
+    const icon = options.icon
+
+    try {
+      sessionStorage.setItem(
+        sessionKey,
+        JSON.stringify([
+          ...JSON.parse(sessionStorage.getItem(sessionKey) || '[]'),
+          { ...detail, id }
+        ])
+      )
+    } catch (e) {}
+
+    toasts = [ {
+      id,
+      message,
+      background,
+      persist,
+      timeout: computedTimeout,
+      showProgress,
+      icon,
+      width: '100%'
+    }, ...toasts ]
+  }
+
+  function maybePurge (toast) {
+    !toast.persist && purge(toast.id)
+  }
+
+  function maybePurgeAfterTimeout (toast) {
+    setTimeout(() => maybePurge(toast), toast.timeout)
+  }
+
+  function purge (id) {
+    const filter = t => t.id !== id
+    toasts = toasts.filter(filter)
+    try {
+      sessionStorage.setItem(
+        sessionKey,
+        JSON.stringify(
+          JSON.parse(sessionStorage.getItem(sessionKey) || '[]').filter(filter)
+        )
+      )
+    } catch (e) {
+
+    }
+  }
+</script>
+
 <ul class="toasts" use:toaster={sessionKey} on:notify={createToast}>
   {#each toasts as toast (toast.id)}
     <li class="toast" style="background: {toast.background};" out:animateOut>
@@ -196,82 +275,3 @@
     display: none;
   }
 </style>
-
-<script>
-  import { toaster } from './toaster.js'
-
-  export let themes = {
-    danger: '#bb2124',
-    success: '#22bb33',
-    warning: '#f0ad4e',
-    info: '#5bc0de',
-    default: '#aaaaaa'
-  }
-
-  export let timeout = 3000
-  export let sessionKey = 'byk-toasts'
-
-  let toasts = []
-
-  function animateOut (node, { delay = 0, duration = 1000 }) {
-    return {
-      delay,
-      duration,
-      css: t => `opacity: ${(t - 0.7) * 1}; transform-origin: top right;`
-    }
-  }
-
-  function createToast ({ detail }) {
-    const { message, type, options = {} } = detail
-    const background = themes[type] || themes.default
-    const persist = options.persist
-    const computedTimeout = options.persist ? 0 : (options.timeout || timeout)
-    const id = Math.random().toString(36).replace(/[^a-z]+/g, '')
-    const showProgress = options.showProgress ?? true
-    const icon = options.icon
-
-    try {
-      sessionStorage.setItem(
-        sessionKey,
-        JSON.stringify([
-          ...JSON.parse(sessionStorage.getItem(sessionKey) || '[]'),
-          { ...detail, id }
-        ])
-      )
-    } catch (e) {}
-
-    toasts = [ {
-      id,
-      message,
-      background,
-      persist,
-      timeout: computedTimeout,
-      showProgress,
-      icon,
-      width: '100%'
-    }, ...toasts ]
-  }
-
-  function maybePurge (toast) {
-    !toast.persist && purge(toast.id)
-  }
-
-  function maybePurgeAfterTimeout (toast) {
-    setTimeout(() => maybePurge(toast), toast.timeout)
-  }
-
-  function purge (id) {
-    const filter = t => t.id !== id
-    toasts = toasts.filter(filter)
-    try {
-      sessionStorage.setItem(
-        sessionKey,
-        JSON.stringify(
-          JSON.parse(sessionStorage.getItem(sessionKey) || '[]').filter(filter)
-        )
-      )
-    } catch (e) {
-
-    }
-  }
-</script>
