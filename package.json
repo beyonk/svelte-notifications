@@ -18,12 +18,12 @@
     "lint": "eslint ."
   },
   "devDependencies": {
-    "@beyonk/eslint-config": "^10.1.1",
+    "@beyonk/eslint-config": "https://pkg.pr.new/@beyonk/eslint-config@f86cf01",
     "@sveltejs/adapter-auto": "^7.0.1",
     "@sveltejs/kit": "^2.69.2",
     "@sveltejs/package": "^2.5.8",
     "@sveltejs/vite-plugin-svelte": "^7.2.0",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "svelte": "^5.56.4",
     "svelte-check": "^4.7.2",
     "typescript": "^6.0.3",
